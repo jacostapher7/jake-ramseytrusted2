@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jake Roth | RamseyTrusted Realtor, Colorado Springs</title>
+<meta name="description" content="Jake Roth is a RamseyTrusted certified real estate agent with Pink Realty in Colorado Springs, CO. $48.9M sold, 136 transactions closed, 10+ years of disciplined, no-pressure guidance for buyers and sellers.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: {
+            950: '#0a0a0c',
+            900: '#0d0d10',
+            800: '#17171b',
+            700: '#1f1f24',
+            600: '#2a2a31',
+            400: '#7a7a82',
+            200: '#c7c5c9',
+          },
+          paper: '#f5f3ef',
+          brand: {
+            DEFAULT: '#e0006e',
+            deep: '#a8004f',
+            light: '#ff4d9e',
+          },
+        },
+        fontFamily: {
+          serif: ['"Fraunces"', 'serif'],
+          sans: ['"Inter"', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { background: #0d0d10; }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+  }
+
+  .shadow-elevated {
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.4),
+      0 12px 32px -8px rgba(0,0,0,0.55),
+      0 4px 16px -4px rgba(224,0,110,0.10);
+  }
+  .shadow-floating {
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.45),
+      0 24px 60px -12px rgba(0,0,0,0.65),
+      0 8px 28px -6px rgba(224,0,110,0.16);
+  }
+  .shadow-brand {
+    box-shadow:
+      0 1px 2px rgba(160,0,79,0.5),
+      0 14px 30px -8px rgba(224,0,110,0.45);
+  }
+
+  /* .reveal starts visible; JS hides it via gsap.set only once GSAP has
+     loaded, so a failed CDN load degrades to static (visible) content
+     instead of a permanently blank page. */
+
+  .hero-radials {
+    background:
+      radial-gradient(60% 50% at 82% 10%, rgba(224,0,110,0.16), transparent 60%),
+      radial-gradient(45% 40% at 8% 85%, rgba(224,0,110,0.08), transparent 65%),
+      radial-gradient(120% 90% at 50% 0%, #17171b, #0a0a0c 70%);
+  }
+
+  .card-surface {
+    background: linear-gradient(155deg, #1f1f24 0%, #17171b 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .btn-primary {
+    background: #e0006e;
+    transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms cubic-bezier(.2,.8,.2,1), background-color 220ms;
+  }
+  .btn-primary:hover { background: #f2137d; transform: translateY(-2px); }
+  .btn-primary:active { transform: translateY(0px) scale(0.98); }
+  .btn-primary:focus-visible { outline: 2px solid #ff4d9e; outline-offset: 3px; }
+
+  .btn-outline {
+    border: 1px solid rgba(245,243,239,0.25);
+    transition: border-color 220ms, background-color 220ms, transform 220ms cubic-bezier(.2,.8,.2,1);
+  }
+  .btn-outline:hover { border-color: rgba(245,243,239,0.6); background: rgba(245,243,239,0.06); transform: translateY(-2px); }
+  .btn-outline:active { transform: translateY(0px) scale(0.98); }
+  .btn-outline:focus-visible { outline: 2px solid #ff4d9e; outline-offset: 3px; }
+
+  .nav-link { position: relative; transition: color 200ms; }
+  .nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px;
+    background: #e0006e; transition: width 240ms cubic-bezier(.2,.8,.2,1);
+  }
+  .nav-link:hover::after { width: 100%; }
+  .nav-link:focus-visible { outline: 2px solid #ff4d9e; outline-offset: 4px; }
+
+  .split-card { transition: transform 320ms cubic-bezier(.2,.8,.2,1), box-shadow 320ms cubic-bezier(.2,.8,.2,1); }
+  .split-card:hover { transform: translateY(-6px); }
+
+  .field {
+    background: #0d0d10;
+    border: 1px solid rgba(255,255,255,0.10);
+    transition: border-color 200ms, box-shadow 200ms;
+  }
+  .field:focus { outline: none; border-color: #e0006e; box-shadow: 0 0 0 3px rgba(224,0,110,0.18); }
+
+  .marquee-track { display: flex; width: max-content; animation: scrollLeft 60s linear infinite; }
+  .marquee-track.reverse { animation-name: scrollRight; animation-duration: 68s; }
+  .marquee-row:hover .marquee-track { animation-play-state: paused; }
+  @keyframes scrollLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes scrollRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+  .portrait-frame {
+    position: relative;
+    isolation: isolate;
+  }
+  .portrait-frame::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,12,0.85) 0%, rgba(10,10,12,0.15) 45%, transparent 70%),
+                linear-gradient(115deg, rgba(224,0,110,0.22), transparent 55%);
+    mix-blend-mode: multiply;
+  }
+  .portrait-frame img { filter: grayscale(0.15) contrast(1.05); }
+
+  @media (max-width: 640px) {
+    .marquee-track { animation-duration: 34s !important; }
+  }
+</style>
+</head>
+<body class="bg-ink-900 text-paper font-sans antialiased">
+
+<svg class="grain" xmlns="http://www.w3.org/2000/svg">
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#noise)"/>
+</svg>
+
+<!-- NAV -->
+<header id="siteNav" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between backdrop-blur-md bg-ink-900/70 border-b border-white/5">
+    <a href="#top" class="flex flex-col leading-none group">
+      <span class="font-serif text-lg tracking-wide text-paper">Jake Roth</span>
+      <span class="text-[10px] tracking-[0.25em] text-ink-400 uppercase mt-0.5">Pink Realty</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-9 text-sm text-ink-200">
+      <a href="buyers.html" class="nav-link">Buyers</a>
+      <a href="sellers.html" class="nav-link">Sellers</a>
+      <a href="#ramsey" class="nav-link">RamseyTrusted</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <a href="#contact" class="btn-primary text-ink-950 text-sm font-medium px-5 py-2.5 rounded-full shadow-brand">
+      Get In Touch
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="hero-radials relative min-h-[100svh] flex items-center pt-24 pb-10 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-10 items-center w-full">
+    <div class="order-2 md:order-1">
+      <p class="reveal hero-eyebrow text-brand-light text-xs tracking-[0.3em] uppercase font-medium mb-6">
+        Colorado Springs Real Estate
+      </p>
+      <h1 class="reveal hero-h1 font-serif text-[2.75rem] leading-[1.05] sm:text-6xl md:text-[3.6rem] tracking-[-0.03em] text-paper">
+        Real estate,<br class="hidden sm:block"> handled the<br class="hidden sm:block">
+        <span class="italic text-brand-light">disciplined</span> way.
+      </h1>
+      <p class="reveal hero-sub text-ink-200 text-lg leading-[1.7] mt-7 max-w-md">
+        RamseyTrusted guidance for buyers and sellers who want a plan, not a
+        pitch — from a Colorado Springs agent who's closed 136 transactions
+        and $48.9M in sales.
+      </p>
+      <div class="reveal hero-cta flex flex-wrap gap-4 mt-10">
+        <a href="buyers.html" class="btn-primary text-ink-950 font-medium px-7 py-3.5 rounded-full text-sm shadow-brand">
+          Start Buying
+        </a>
+        <a href="sellers.html" class="btn-outline text-paper font-medium px-7 py-3.5 rounded-full text-sm">
+          Start Selling
+        </a>
+      </div>
+    </div>
+
+    <div class="order-1 md:order-2 reveal hero-portrait">
+      <div class="portrait-frame rounded-2xl overflow-hidden shadow-floating aspect-[4/5] max-w-xs sm:max-w-sm md:max-w-sm mx-auto md:mx-0 md:ml-auto">
+        <img src="brand_assets/Headshot.jpg" alt="Jake Roth, RamseyTrusted real estate agent at Pink Realty" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="relative border-y border-white/5 bg-ink-950">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div class="reveal stat text-center md:text-left">
+      <p class="font-serif text-4xl md:text-5xl tracking-[-0.02em] text-paper"><span class="stat-num" data-target="48.9" data-decimals="1">0</span>M+</p>
+      <p class="text-ink-400 text-xs tracking-[0.15em] uppercase mt-2">Sales Volume</p>
+    </div>
+    <div class="reveal stat text-center md:text-left">
+      <p class="font-serif text-4xl md:text-5xl tracking-[-0.02em] text-paper"><span class="stat-num" data-target="136" data-decimals="0">0</span></p>
+      <p class="text-ink-400 text-xs tracking-[0.15em] uppercase mt-2">Homes Closed</p>
+    </div>
+    <div class="reveal stat text-center md:text-left">
+      <p class="font-serif text-4xl md:text-5xl tracking-[-0.02em] text-paper"><span class="stat-num" data-target="10" data-decimals="0">0</span>+</p>
+      <p class="text-ink-400 text-xs tracking-[0.15em] uppercase mt-2">Years Local</p>
+    </div>
+    <div class="reveal stat text-center md:text-left flex flex-col justify-center">
+      <p class="font-serif text-xl md:text-2xl tracking-[-0.01em] text-brand-light">RamseyTrusted</p>
+      <p class="text-ink-400 text-xs tracking-[0.15em] uppercase mt-2">Certified ELP</p>
+    </div>
+  </div>
+</section>
+
+<!-- RAMSEY SECTION -->
+<section id="ramsey" class="relative py-20 md:py-24 bg-ink-900">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <p class="text-brand-light text-xs tracking-[0.3em] uppercase font-medium mb-6">Why RamseyTrusted</p>
+      <h2 class="font-serif text-4xl md:text-[2.75rem] leading-[1.1] tracking-[-0.03em] text-paper mb-6">
+        Certified. Vetted. Held to a standard most agents never see.
+      </h2>
+      <p class="text-ink-200 text-lg leading-[1.7] mb-5 max-w-lg">
+        Dave Ramsey doesn't put his name behind just anyone. RamseyTrusted
+        agents are interviewed, vetted, and held accountable to a standard of
+        service most of the industry never sees.
+      </p>
+      <p class="text-ink-200 text-lg leading-[1.7] mb-9 max-w-lg">
+        I earned that endorsement — and I bring the same disciplined,
+        no-pressure approach to every client, whether you're working the
+        Baby Steps or simply buying and selling the smart way.
+      </p>
+      <a href="#contact" class="btn-outline inline-block text-paper font-medium px-7 py-3.5 rounded-full text-sm">
+        Talk To Jake
+      </a>
+    </div>
+    <div class="reveal flex items-center justify-center">
+      <img src="brand_assets/ramsey/rt-web-asset-white-rectangle.png" alt="RamseyTrusted certified badge" class="w-full max-w-md shadow-floating rounded-xl">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="relative py-20 md:py-24 bg-ink-950 border-y border-white/5">
+  <div class="max-w-3xl mx-auto px-6 md:px-10 text-center mb-12">
+    <p class="reveal text-brand-light text-xs tracking-[0.3em] uppercase font-medium mb-6">About Jake</p>
+    <h2 class="reveal font-serif text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em] text-paper mb-7">
+      My Promise to You
+    </h2>
+    <p class="reveal text-ink-200 text-lg leading-[1.7]">
+      Straight answers, a real plan, and zero pressure. That's the standard
+      RamseyTrusted holds me to, and it's the only way I know how to work.
+    </p>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-8">
+    <div class="reveal card-surface rounded-2xl p-9 shadow-elevated">
+      <p class="text-brand-light text-xs tracking-[0.25em] uppercase font-medium mb-4">My Ramsey Story</p>
+      <p class="text-ink-200 leading-[1.7]">
+        My parents took me to a Dave Ramsey conference in high school and
+        worked the Baby Steps while I watched. It didn't click until I got
+        married — my wife and I came home from our Maui honeymoon broke, and
+        when our car died, a $1,356 repair went straight on a credit card. I
+        promised her that would never happen again. Today we budget with
+        EveryDollar, are debt-free except our mortgage, have a 6-month
+        emergency fund, and are working Baby Steps 4, 5 & 6.
+      </p>
+    </div>
+
+    <div class="reveal card-surface rounded-2xl p-9 shadow-elevated">
+      <p class="text-brand-light text-xs tracking-[0.25em] uppercase font-medium mb-4">Why Work With Me</p>
+      <p class="text-ink-200 leading-[1.7]">
+        I believe real estate is about the relationship, not just the
+        transaction. A home is likely the biggest purchase of your life, and
+        if you can't trust your agent, nothing else matters. My focus is to
+        educate and advocate for you at every step. Buying or selling a home
+        involves a lot of moving parts — with 136 transactions closed and
+        $48.9M in volume, I'm confident I can guide you through the entire
+        process with clarity and care.
+      </p>
+    </div>
+
+    <div class="reveal card-surface rounded-2xl p-9 shadow-elevated">
+      <p class="text-brand-light text-xs tracking-[0.25em] uppercase font-medium mb-4">My Process</p>
+      <p class="text-ink-200 leading-[1.7]">
+        It starts with a conversation — understanding your goals, timeline,
+        and budget before we make a move. For buyers, that means getting
+        pre-approved, touring the right homes, and writing a strong offer.
+        For sellers, it means pricing smart, marketing well, and negotiating
+        hard. Either way, I keep you informed at every step — inspections,
+        appraisal, closing — explaining what's happening and why. My job is
+        to advocate for you and make sure you feel confident from our first
+        call to the keys changing hands.
+      </p>
+    </div>
+
+    <div class="reveal card-surface rounded-2xl p-9 shadow-elevated">
+      <p class="text-brand-light text-xs tracking-[0.25em] uppercase font-medium mb-4">My Personality</p>
+      <p class="text-ink-200 leading-[1.7]">
+        I'm someone who genuinely enjoys people, and it shows in how I work.
+        I'm patient, honest, and easy to talk to — you'll never feel
+        pressured or rushed. I ask a lot of questions because I actually
+        want to understand what matters to you. Outside of real estate, I'm
+        a family man — a proud husband to my beautiful wife and dad to our
+        2-year-old son — and I value doing things the right way, even when
+        it's harder. That same steadiness carries into how I treat my
+        clients: dependable and always in your corner.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BUYERS / SELLERS -->
+<section id="buyers-sellers" class="relative py-20 md:py-24 bg-ink-900">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="reveal text-center max-w-2xl mx-auto mb-12">
+      <p class="text-brand-light text-xs tracking-[0.3em] uppercase font-medium mb-6">Where To Start</p>
+      <h2 class="font-serif text-4xl md:text-5xl tracking-[-0.03em] text-paper">
+        Buying or selling — the plan looks different. The discipline doesn't.
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="reveal split-card card-surface rounded-2xl p-10 shadow-elevated">
+        <p class="text-brand-light text-xs tracking-[0.25em] uppercase font-medium mb-5">For Buyers</p>
+        <h3 class="font-serif text-2xl md:text-3xl tracking-[-0.02em] text-paper mb-4">Buy without overextending.</h3>
+        <p class="text-ink-200 leading-[1.7] mb-8">
+          No pressure to stretch your budget, no rushed offers. Just a clear
+          plan built around what you can actually afford — and the local
+          knowledge to find it.
+        </p>
+        <a href="buyers.html" class="btn-outline inline-block text-paper font-medium px-6 py-3 rounded-full text-sm">
+          Explore Buying →
+        </a>
+      </div>
+      <div class="reveal split-card card-surface rounded-2xl p-10 shadow-elevated">
+        <p class="text-brand-light text-xs tracking-[0.25em] uppercase font-medium mb-5">For Sellers</p>
+        <h3 class="font-serif text-2xl md:text-3xl tracking-[-0.02em] text-paper mb-4">Sell for what it's worth.</h3>
+        <p class="text-ink-200 leading-[1.7] mb-8">
+          Sharp pricing, real negotiation, and communication the whole way
+          through — so the sale goes the way you planned it, not the way
+          the market pushes it.
+        </p>
+        <a href="sellers.html" class="btn-outline inline-block text-paper font-medium px-6 py-3 rounded-full text-sm">
+          Explore Selling →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="relative py-20 md:py-24 bg-ink-950 border-y border-white/5 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 mb-12 text-center">
+    <p class="reveal text-brand-light text-xs tracking-[0.3em] uppercase font-medium mb-6">Client Reviews</p>
+    <h2 class="reveal font-serif text-4xl md:text-5xl tracking-[-0.03em] text-paper">What clients say</h2>
+  </div>
+
+  <div class="marquee-row mb-6">
+    <div class="marquee-track">
+      <!-- set A -->
+      <div class="flex gap-6 pr-6">
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Jake set expectations, negotiated a contract that met them, and coordinated the closing process extremely smoothly."</p>
+          <p class="text-paper text-sm font-medium">Jonathon Hinge</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Jake helped us sell our house and buy our new home. Everything was smooth and he kept us clearly informed throughout."</p>
+          <p class="text-paper text-sm font-medium">Rob Shorey</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Excellent service and communication. Always attentive to my needs as a seller, paid close attention to every detail."</p>
+          <p class="text-paper text-sm font-medium">Christy Combs</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Incredibly friendly, punctual, and genuinely cared about my well-being throughout my buying and selling experience."</p>
+          <p class="text-paper text-sm font-medium">Cody Crist</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Always very professional and insightful in contract negotiations and market trends. Have used him multiple times now."</p>
+          <p class="text-paper text-sm font-medium">Tyson Harrop</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"This property was difficult in many ways, but Jake was there every step of the way. Could not have been happier."</p>
+          <p class="text-paper text-sm font-medium">Ashley Smith</p>
+        </div>
+      </div>
+      <!-- set A duplicate for seamless loop -->
+      <div class="flex gap-6 pr-6" aria-hidden="true">
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Jake set expectations, negotiated a contract that met them, and coordinated the closing process extremely smoothly."</p>
+          <p class="text-paper text-sm font-medium">Jonathon Hinge</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Jake helped us sell our house and buy our new home. Everything was smooth and he kept us clearly informed throughout."</p>
+          <p class="text-paper text-sm font-medium">Rob Shorey</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Excellent service and communication. Always attentive to my needs as a seller, paid close attention to every detail."</p>
+          <p class="text-paper text-sm font-medium">Christy Combs</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Incredibly friendly, punctual, and genuinely cared about my well-being throughout my buying and selling experience."</p>
+          <p class="text-paper text-sm font-medium">Cody Crist</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Always very professional and insightful in contract negotiations and market trends. Have used him multiple times now."</p>
+          <p class="text-paper text-sm font-medium">Tyson Harrop</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"This property was difficult in many ways, but Jake was there every step of the way. Could not have been happier."</p>
+          <p class="text-paper text-sm font-medium">Ashley Smith</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-row">
+    <div class="marquee-track reverse">
+      <div class="flex gap-6 pr-6">
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"He can help you not just sell your home, but build your future. Honest guidance, steady communication, reliable support."</p>
+          <p class="text-paper text-sm font-medium">Jonathan Diaso</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Great realtor. Did everything I asked him to and was successful in negotiations. Straight forward, to the point."</p>
+          <p class="text-paper text-sm font-medium">Shane</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Extensive knowledge of the Springs and gave us insights into different neighborhoods. Always responsive and clear."</p>
+          <p class="text-paper text-sm font-medium">Caleb Heavner</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"As a lender, it's always a pleasure working with professionals like Jake. Incredibly responsive and organized."</p>
+          <p class="text-paper text-sm font-medium">Brian Adams</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"We started as business associates and ended up as friends — not often I get to experience a relationship like that."</p>
+          <p class="text-paper text-sm font-medium">Scott Van Wyhe</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Professional, detail-oriented, and someone who truly cares about people. Easy to talk to and always willing to help."</p>
+          <p class="text-paper text-sm font-medium">VBlessedS</p>
+        </div>
+      </div>
+      <div class="flex gap-6 pr-6" aria-hidden="true">
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"He can help you not just sell your home, but build your future. Honest guidance, steady communication, reliable support."</p>
+          <p class="text-paper text-sm font-medium">Jonathan Diaso</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Great realtor. Did everything I asked him to and was successful in negotiations. Straight forward, to the point."</p>
+          <p class="text-paper text-sm font-medium">Shane</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Extensive knowledge of the Springs and gave us insights into different neighborhoods. Always responsive and clear."</p>
+          <p class="text-paper text-sm font-medium">Caleb Heavner</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"As a lender, it's always a pleasure working with professionals like Jake. Incredibly responsive and organized."</p>
+          <p class="text-paper text-sm font-medium">Brian Adams</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"We started as business associates and ended up as friends — not often I get to experience a relationship like that."</p>
+          <p class="text-paper text-sm font-medium">Scott Van Wyhe</p>
+        </div>
+        <div class="w-[320px] shrink-0 card-surface rounded-xl p-6 shadow-elevated">
+          <p class="text-brand-light mb-3">★★★★★</p>
+          <p class="text-ink-200 text-sm leading-[1.7] mb-4">"Professional, detail-oriented, and someone who truly cares about people. Easy to talk to and always willing to help."</p>
+          <p class="text-paper text-sm font-medium">VBlessedS</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative py-20 md:py-24 bg-ink-900">
+  <div class="max-w-3xl mx-auto px-6 md:px-10">
+    <div class="reveal text-center mb-10">
+      <p class="text-brand-light text-xs tracking-[0.3em] uppercase font-medium mb-6">Get In Touch</p>
+      <h2 class="font-serif text-4xl md:text-5xl tracking-[-0.03em] text-paper mb-6">Let's talk about your next move.</h2>
+      <p class="text-ink-200 text-lg leading-[1.7]">
+        Tell me a little about what you're looking to do — I'll follow up
+        personally, usually within a day.
+      </p>
+    </div>
+
+    <form action="https://api.web3forms.com/submit" method="POST" class="reveal card-surface rounded-2xl p-8 md:p-10 shadow-floating space-y-5">
+      <input type="hidden" name="access_key" value="6d70da34-6a6b-4f3a-a83e-3e46ec418128">
+      <input type="hidden" name="subject" value="New inquiry from JakeRoth website">
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="name" class="block text-xs tracking-[0.15em] uppercase text-ink-400 mb-2">Name</label>
+          <input id="name" name="name" type="text" required class="field w-full rounded-lg px-4 py-3 text-paper text-sm">
+        </div>
+        <div>
+          <label for="phone" class="block text-xs tracking-[0.15em] uppercase text-ink-400 mb-2">Phone</label>
+          <input id="phone" name="phone" type="tel" class="field w-full rounded-lg px-4 py-3 text-paper text-sm">
+        </div>
+      </div>
+      <div>
+        <label for="email" class="block text-xs tracking-[0.15em] uppercase text-ink-400 mb-2">Email</label>
+        <input id="email" name="email" type="email" required class="field w-full rounded-lg px-4 py-3 text-paper text-sm">
+      </div>
+      <div>
+        <label for="message" class="block text-xs tracking-[0.15em] uppercase text-ink-400 mb-2">What are you looking to do?</label>
+        <textarea id="message" name="message" rows="4" class="field w-full rounded-lg px-4 py-3 text-paper text-sm resize-none"></textarea>
+      </div>
+      <button type="submit" class="btn-primary w-full text-ink-950 font-medium px-7 py-3.5 rounded-full text-sm shadow-brand">
+        Send Message
+      </button>
+    </form>
+
+    <div class="reveal flex flex-col sm:flex-row gap-4 sm:gap-10 justify-center mt-10 text-center">
+      <a href="tel:+17196312410" class="nav-link text-paper text-sm">(719) 631-2410</a>
+      <a href="mailto:JakeR@pinkrealty.com" class="nav-link text-paper text-sm">JakeR@pinkrealty.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-ink-950 border-t border-white/5 pt-16 pb-10">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-10 pb-10 border-b border-white/5">
+      <div class="flex items-center gap-4">
+        <img src="brand_assets/Logo-transparent.png" alt="Pink Realty logo" class="h-12 w-auto">
+        <div>
+          <p class="font-serif text-lg text-paper">Jake Roth</p>
+          <p class="text-ink-400 text-xs tracking-[0.15em] uppercase">Pink Realty · Colorado Springs, CO</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-200">
+        <a href="buyers.html" class="nav-link">Buyers</a>
+        <a href="sellers.html" class="nav-link">Sellers</a>
+        <a href="#ramsey" class="nav-link">RamseyTrusted</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between gap-4 pt-8 text-xs text-ink-400 leading-relaxed">
+      <p class="max-w-xl">
+        Jake Roth is a RamseyTrusted Endorsed Local Provider (ELP) and a
+        licensed real estate agent with Pink Realty in Colorado Springs, CO.
+        Independently owned and operated.
+      </p>
+      <p>&copy; <span id="year"></span> Jake Roth. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Nav background intensifies on scroll
+  const nav = document.getElementById('siteNav');
+  const navInner = nav.querySelector('div');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navInner.classList.add('bg-ink-900/90');
+      navInner.classList.remove('bg-ink-900/70');
+    } else {
+      navInner.classList.add('bg-ink-900/70');
+      navInner.classList.remove('bg-ink-900/90');
+    }
+  });
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Only hide .reveal elements once GSAP is confirmed loaded, so a blocked
+  // CDN degrades to static visible content rather than a blank page.
+  gsap.set('.reveal', { opacity: 0, y: 28 });
+
+  // Images (headshot, badge) load async and shift layout after ScrollTrigger's
+  // initial refresh, which would leave later sections' trigger points stale.
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+  document.querySelectorAll('img').forEach((img) => {
+    if (!img.complete) img.addEventListener('load', () => ScrollTrigger.refresh());
+  });
+
+  // Hero entrance
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .to('.hero-eyebrow', { opacity: 1, y: 0, duration: 0.7, delay: 0.2 })
+    .to('.hero-h1', { opacity: 1, y: 0, duration: 0.9 }, '-=0.5')
+    .to('.hero-sub', { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
+    .to('.hero-cta', { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
+    .to('.hero-portrait', { opacity: 1, y: 0, duration: 1 }, '-=0.9');
+
+  // Gentle parallax on portrait
+  gsap.to('.hero-portrait img', {
+    yPercent: 8,
+    ease: 'none',
+    scrollTrigger: { trigger: '.hero-radials', start: 'top top', end: 'bottom top', scrub: true }
+  });
+
+  // Scroll reveals for everything else
+  document.querySelectorAll('.reveal:not(.hero-eyebrow):not(.hero-h1):not(.hero-sub):not(.hero-cta):not(.hero-portrait)').forEach((el) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  // Stagger the stat bar and split cards slightly
+  gsap.utils.toArray('.stat').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.8, delay: i * 0.08, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 90%' }
+    });
+  });
+
+  // Count-up stats
+  document.querySelectorAll('.stat-num').forEach((el) => {
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals, 10);
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => {
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target, duration: 1.8, ease: 'power2.out',
+          onUpdate: () => { el.textContent = obj.val.toFixed(decimals); }
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
